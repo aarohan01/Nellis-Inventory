@@ -1,0 +1,16 @@
+.gradle/
+**/build/
+.idea/
+*.iml
+local.properties
+.env*
+*.jks
+*.keystore
+*.p12
+*.apk
+*.aab
+*.zip
+node_modules/
+google-services.json
+app/src/main/assets/photos/
+private/

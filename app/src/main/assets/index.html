@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; img-src 'self' file: data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>Nellis Inventory</title>
+  <link rel="stylesheet" href="app.css">
+  <script src="snapshot.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="top">
+      <div class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="brand"><h1>Nellis Inventory</h1><p id="source">Opening local snapshot…</p></div>
+    </header>
+    <section class="overview" aria-labelledby="overview-heading">
+      <div class="overview-heading"><h2 id="overview-heading">Resale overview</h2><span id="overview-count"></span></div>
+      <div class="cash">
+        <div><span>Resale cash flow</span><strong id="cash">–</strong></div>
+        <div><span>After personal spend</span><strong id="after">–</strong></div>
+      </div>
+      <div class="metrics">
+        <div><span>Net resale spend</span><strong id="spent">–</strong></div>
+        <div><span>Sales received</span><strong id="sales">–</strong></div>
+        <div><span>Realized profit / loss</span><strong id="realized">–</strong></div>
+      </div>
+    </section>
+    <div class="actions">
+      <button id="import" type="button" class="primary">Connect Sheet</button>
+      <a id="sheet" class="secondary" href="#" target="_blank" rel="noopener">Open live Sheet <span aria-hidden="true">↗︎</span></a>
+      <input id="csv" type="file" accept=".csv,text/csv,text/plain" hidden>
+    </div>
+    <p id="message" role="status" aria-live="polite" hidden></p>
+    <section class="inventory" aria-labelledby="inventory-heading">
+      <div class="inventory-heading"><div><h2 id="inventory-heading">Inventory</h2><p id="item-count"></p></div>
+        <label class="sort"><span>Sort by</span><select id="sort">
+          <option value="recent">Date · newest</option>
+          <option value="oldest">Date · oldest</option>
+          <option value="netHigh">Net cost · highest</option>
+          <option value="netLow">Net cost · lowest</option>
+          <option value="paidHigh">Paid · highest</option>
+          <option value="paidLow">Paid · lowest</option>
+        </select></label>
+      </div>
+      <div id="categories" class="categories" role="group" aria-label="Purchase category"></div>
+      <ul id="items" aria-label="Purchase lots"></ul>
+    </section>
+  </main>
+<dialog id="editor"><form id="edit-form">
+<h2 id="edit-title"></h2><p id="edit-info"></p>
+<label>Purpose<select id="edit-purpose" required></select></label>
+<label>Sale status<select id="edit-status" required></select></label>
+<label>Sale price (USD)<input id="edit-price" inputmode="decimal"></label>
+<label>Notes<textarea id="edit-notes" rows="3"></textarea></label>
+<p id="edit-error" role="status"></p>
+<div class="actions"><button class="primary" id="save" type="submit">Save to Sheet</button><button id="close-editor" type="button" class="secondary">Close</button></div>
+</form></dialog>
+</body>
+</html>
